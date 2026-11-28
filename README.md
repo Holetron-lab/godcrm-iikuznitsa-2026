@@ -6,6 +6,7 @@
 
 ## Быстрые ссылки
 
+- [Демо-видео MP4](submission/demo.mp4)
 - [Каталог установленного серверного стека](docs/ru/SERVER_CATALOG.md)
 - [Запуск и состав поставки](docs/ru/DELIVERY.md)
 - [Подход и архитектура](docs/ru/ARCHITECTURE.md)

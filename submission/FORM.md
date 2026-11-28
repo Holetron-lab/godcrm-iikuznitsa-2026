@@ -2,7 +2,7 @@
 
 Перед копированием заменить все значения в двойных квадратных скобках и удалить эту служебную вводную. Не отправлять форму с placeholders. Общий текст ниже рассчитан на лимит 10 000 символов, но после замен нужно повторно проверить длину.
 
-Демо-видео: [[VIDEO_PUBLIC_URL]]
+Демо-видео: https://raw.githubusercontent.com/Holetron-lab/godcrm-iikuznitsa-2026/main/submission/demo.mp4
 
 Репозиторий: https://github.com/Holetron-lab/godcrm-iikuznitsa-2026
 
