@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "dataset_kind": "CURATED_PUBLIC_SYNTHETIC",
+  "fidelity": "CURATED_NOT_A_FULL_MIGRATION",
+  "contains_users": false,
+  "contains_secrets": false,
+  "contains_private_messages": false,
+  "fixtures": [
+    {
+      "file": "smb-digital.demo.json",
+      "space_name": "SMB и Digital — публичное демо",
+      "source_space_id": 7841,
+      "sha256": "b3d0e8dea1d3307f44771bd32df3f0b0e40c07f45ccf48daf0dbb1209518b978",
+      "counts": { "projects": 9, "tables": 10, "rows": 18 }
+    },
+    {
+      "file": "agent-smith.demo.json",
+      "space_name": "Agent Smith — публичное демо",
+      "source_space_id": 89,
+      "sha256": "92f776e968aae4f11ca4e1c2c1ffbf32d0a43f14819b21100a843ba40d24f9f4",
+      "counts": { "projects": 4, "tables": 4, "rows": 7 }
+    }
+  ],
+  "not_included": [
+    "users and password hashes",
+    "secrets, API keys, tokens and connector payloads",
+    "private messages and run logs",
+    "uploads and files",
+    "widgets and dashboards",
+    "calendar events and ticket-system virtual rows",
+    "conversations",
+    "RCLL memories",
+    "full relation remapping"
+  ]
+}

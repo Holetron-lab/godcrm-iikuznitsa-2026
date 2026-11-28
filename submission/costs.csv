@@ -1,0 +1,12 @@
+category,scenario,unit,amount,currency,formula_or_condition
+infrastructure,demo server 4 CPU 8 GB 160 GB,1 day,1.34,USD,VDSina daily price
+infrastructure,one demo server,30 days,40.20,USD,1.34*30
+infrastructure,prod 4/8 plus light dev 2/4,30 days,60.30,USD,40.20+20.10
+infrastructure,two identical prod/dev servers 4/8,30 days,80.40,USD,40.20*2
+development,Kimi Plus for Kimi Code,1 month,99,CNY,regional membership price; API not included
+api,uncached input,1M tokens,0.95,USD,published Kimi K2.7 Code tariff
+api,cached input,1M tokens,0.19,USD,published Kimi K2.7 Code tariff
+api,output,1M tokens,4.00,USD,published Kimi K2.7 Code tariff
+api example,1M input plus 100K output without cache,1 request,1.35,USD,0.95+0.1*4.00
+api example,1M fully cached input plus 100K output,1 request,0.59,USD,0.19+0.1*4.00
+memory,RCLL read path,1 read,0,USD LLM charge,local embeddings and reranker; infrastructure excluded

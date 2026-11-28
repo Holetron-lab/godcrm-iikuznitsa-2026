@@ -1,0 +1,251 @@
+{
+  "type": "space",
+  "space": {
+    "name": "SMB и Digital — публичное демо",
+    "description": "SYNTHETIC PUBLIC DEMO. Курируемый снимок задачи ИИ-помощника руководителя; не полная копия приватного пространства 7841.",
+    "type": "business"
+  },
+  "settings": {},
+  "projects": [
+    {
+      "type": "project",
+      "project": {
+        "name": "01 · Executive Office",
+        "description": "План дня, триаж синтетической почты, вопросы руководителю и контроль исполнения.",
+        "icon": "🎯",
+        "type": "business"
+      },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "eo_profiles", "description": "Публичный синтетический профиль руководителя", "icon": "👤" },
+          "columns": [
+            { "name": "display_name", "displayName": "Руководитель", "columnType": "text", "orderIndex": 0 },
+            { "name": "goals", "displayName": "Цели", "columnType": "text", "orderIndex": 1 },
+            { "name": "triage_rules", "displayName": "Правила триажа", "columnType": "text", "orderIndex": 2 },
+            { "name": "source_kind", "displayName": "Источник", "columnType": "text", "orderIndex": 3 }
+          ],
+          "rows": [
+            {
+              "display_name": "Иван Петров (синтетический персонаж)",
+              "goals": "Выполнить план SMB; запустить партнёрский канал; сократить время ответа сервиса до четырёх часов. Цель — освободить 8–12 часов в неделю; результат не измерен.",
+              "triage_rules": "Скидки и деньги — спросить руководителя. КП — делегировать продажам. Информационные письма — в сводку. Классификация не разрешает внешнее действие.",
+              "source_kind": "SYNTHETIC_PUBLIC_DEMO"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "table": { "name": "eo_triage_results", "description": "Три контрастных письма с эталонными действиями", "icon": "📨" },
+          "columns": [
+            { "name": "source_id", "displayName": "ID письма", "columnType": "text", "orderIndex": 0 },
+            { "name": "subject", "displayName": "Тема", "columnType": "text", "orderIndex": 1 },
+            { "name": "body", "displayName": "Текст", "columnType": "text", "orderIndex": 2 },
+            { "name": "expected_action", "displayName": "Эталон", "columnType": "text", "orderIndex": 3 },
+            { "name": "predicted_action", "displayName": "Прогноз", "columnType": "text", "orderIndex": 4 },
+            { "name": "is_correct", "displayName": "Проверено", "columnType": "text", "orderIndex": 5 },
+            { "name": "source_kind", "displayName": "Источник", "columnType": "text", "orderIndex": 6 }
+          ],
+          "rows": [
+            {
+              "source_id": "m002",
+              "subject": "[SYNTHETIC m002] Перенос встречи",
+              "body": "Предлагаю перенести рабочую встречу на 15:00 и подтвердить новое время.",
+              "expected_action": "спросить руководителя",
+              "predicted_action": "UNKNOWN",
+              "is_correct": "NOT_RUN",
+              "source_kind": "SYNTHETIC_PUBLIC_DEMO"
+            },
+            {
+              "source_id": "m008",
+              "subject": "[SYNTHETIC m008] КП на 50 лицензий",
+              "body": "Просим подготовить коммерческое предложение на 50 лицензий и назначить ответственного менеджера.",
+              "expected_action": "делегировать",
+              "predicted_action": "UNKNOWN",
+              "is_correct": "NOT_RUN",
+              "source_kind": "SYNTHETIC_PUBLIC_DEMO"
+            },
+            {
+              "source_id": "m062",
+              "subject": "[SYNTHETIC m062] Скидка 12%",
+              "body": "Клиент просит скидку 12% и ждёт решение руководителя до отправки ответа.",
+              "expected_action": "спросить руководителя",
+              "predicted_action": "UNKNOWN",
+              "is_correct": "NOT_RUN",
+              "source_kind": "SYNTHETIC_PUBLIC_DEMO"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "table": { "name": "eo_cycle_runs", "description": "Фактические прогоны; пусто до реального запуска", "icon": "🔁" },
+          "columns": [
+            { "name": "run_id", "displayName": "Прогон", "columnType": "text", "orderIndex": 0 },
+            { "name": "status", "displayName": "Статус", "columnType": "text", "orderIndex": 1 },
+            { "name": "evidence", "displayName": "Доказательства", "columnType": "text", "orderIndex": 2 }
+          ],
+          "rows": []
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "02 · Sales & Deal Desk", "description": "Квалификация, КП и обязательные согласования.", "icon": "🤝", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "deal_desk", "description": "Синтетические сделки", "icon": "🤝" },
+          "columns": [
+            { "name": "deal_id", "displayName": "ID", "columnType": "text", "orderIndex": 0 },
+            { "name": "request", "displayName": "Запрос", "columnType": "text", "orderIndex": 1 },
+            { "name": "owner", "displayName": "Ответственный", "columnType": "text", "orderIndex": 2 },
+            { "name": "next_step", "displayName": "Следующий шаг", "columnType": "text", "orderIndex": 3 },
+            { "name": "approval_required", "displayName": "Нужно согласование", "columnType": "checkbox", "orderIndex": 4 }
+          ],
+          "rows": [
+            { "deal_id": "DEMO-001", "request": "КП на 50 лицензий", "owner": "Менеджер продаж (роль)", "next_step": "Подготовить проект КП", "approval_required": false },
+            { "deal_id": "DEMO-002", "request": "Скидка 12%", "owner": "Руководитель (роль)", "next_step": "Получить явное решение", "approval_required": true }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "03 · Orders & Customer 360", "description": "Синтетические клиенты и следующий шаг.", "icon": "📦", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "customers", "description": "Только вымышленные компании", "icon": "📦" },
+          "columns": [
+            { "name": "customer_id", "displayName": "ID", "columnType": "text", "orderIndex": 0 },
+            { "name": "name", "displayName": "Компания", "columnType": "text", "orderIndex": 1 },
+            { "name": "segment", "displayName": "Сегмент", "columnType": "text", "orderIndex": 2 },
+            { "name": "next_step", "displayName": "Следующий шаг", "columnType": "text", "orderIndex": 3 }
+          ],
+          "rows": [
+            { "customer_id": "C-DEMO-01", "name": "Пример Про", "segment": "SMB", "next_step": "Согласовать состав КП" },
+            { "customer_id": "C-DEMO-02", "name": "Облако Демо", "segment": "Партнёр", "next_step": "Назначить владельца канала" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "04 · Digital Products & Analytics", "description": "Метрики с честным UNKNOWN до измерения.", "icon": "📊", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "metrics", "description": "Цели не равны измеренным результатам", "icon": "📊" },
+          "columns": [
+            { "name": "metric", "displayName": "Метрика", "columnType": "text", "orderIndex": 0 },
+            { "name": "baseline", "displayName": "База", "columnType": "text", "orderIndex": 1 },
+            { "name": "target", "displayName": "Цель", "columnType": "text", "orderIndex": 2 },
+            { "name": "measured_value", "displayName": "Измерено", "columnType": "text", "orderIndex": 3 },
+            { "name": "status", "displayName": "Статус", "columnType": "text", "orderIndex": 4 }
+          ],
+          "rows": [
+            { "metric": "Точность триажа", "baseline": "UNKNOWN", "target": "Задать после baseline", "measured_value": "UNKNOWN", "status": "NOT_RUN" },
+            { "metric": "Экономия времени руководителя", "baseline": "UNKNOWN", "target": "8–12 часов в неделю", "measured_value": "UNKNOWN", "status": "GOAL_NOT_RESULT" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "05 · Channels & ETP", "description": "Каркас направления; внешние размещения не выполняются.", "icon": "🛒", "type": "business" },
+      "documents": [],
+      "tables": []
+    },
+    {
+      "type": "project",
+      "project": { "name": "06 · Delivery & Change", "description": "Изменения и приёмка.", "icon": "🧩", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "changes", "description": "Синтетический пример изменения", "icon": "🧩" },
+          "columns": [
+            { "name": "change_id", "displayName": "ID", "columnType": "text", "orderIndex": 0 },
+            { "name": "title", "displayName": "Изменение", "columnType": "text", "orderIndex": 1 },
+            { "name": "state", "displayName": "Состояние", "columnType": "text", "orderIndex": 2 },
+            { "name": "source_kind", "displayName": "Источник", "columnType": "text", "orderIndex": 3 }
+          ],
+          "rows": [
+            { "change_id": "CHG-DEMO-01", "title": "Подключить отдельный demo-бот к текущему space", "state": "Готово к ручной настройке", "source_kind": "SYNTHETIC_PUBLIC_DEMO" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "07 · Marketing & Distribution", "description": "Коммуникации запуска без реальных публикаций.", "icon": "📣", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "campaigns", "description": "Демонстрационный план", "icon": "📣" },
+          "columns": [
+            { "name": "campaign_id", "displayName": "ID", "columnType": "text", "orderIndex": 0 },
+            { "name": "name", "displayName": "Название", "columnType": "text", "orderIndex": 1 },
+            { "name": "state", "displayName": "Состояние", "columnType": "text", "orderIndex": 2 },
+            { "name": "source_kind", "displayName": "Источник", "columnType": "text", "orderIndex": 3 }
+          ],
+          "rows": [
+            { "campaign_id": "CAM-DEMO-01", "name": "Показ clean server и Telegram", "state": "Подготовка, публикация не выполнена", "source_kind": "SYNTHETIC_PUBLIC_DEMO" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "08 · Corporate Controls", "description": "Правила approvals без назначенных реальных approvers.", "icon": "🛡️", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "approval_rules", "description": "Правила, а не разрешения на действие", "icon": "🛡️" },
+          "columns": [
+            { "name": "action", "displayName": "Действие", "columnType": "text", "orderIndex": 0 },
+            { "name": "approver", "displayName": "Approver", "columnType": "text", "orderIndex": 1 },
+            { "name": "rule", "displayName": "Правило", "columnType": "text", "orderIndex": 2 }
+          ],
+          "rows": [
+            { "action": "Скидка", "approver": "UNASSIGNED", "rule": "До назначения approver — только вопрос и черновик" },
+            { "action": "Внешняя отправка", "approver": "UNASSIGNED", "rule": "Только после явной команды уполномоченного человека" },
+            { "action": "Изменение agent definitions", "approver": "UNASSIGNED", "rule": "Review и отдельный owner gate; публичный demo ничего не активирует" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "Документы и онбординг", "description": "Навигация по публичному репозиторию.", "icon": "📚", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "demo_guide", "description": "Ссылки на документацию", "icon": "📚" },
+          "columns": [
+            { "name": "document", "displayName": "Документ", "columnType": "text", "orderIndex": 0 },
+            { "name": "path", "displayName": "Путь", "columnType": "text", "orderIndex": 1 },
+            { "name": "description", "displayName": "Назначение", "columnType": "text", "orderIndex": 2 }
+          ],
+          "rows": [
+            { "document": "Архитектура", "path": "docs/ru/ARCHITECTURE.md", "description": "Путь запроса, модель, tools и readback" },
+            { "document": "Поставка", "path": "docs/ru/DELIVERY.md", "description": "Чистая установка и примеры" },
+            { "document": "Стоимость", "path": "docs/ru/COSTS.md", "description": "Сервер, подписка и API без смешивания валют" }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "dataset_kind": "CURATED_PUBLIC_SYNTHETIC",
+    "source_space_id": 7841,
+    "fidelity": "CURATED_NOT_A_FULL_MIGRATION"
+  }
+}

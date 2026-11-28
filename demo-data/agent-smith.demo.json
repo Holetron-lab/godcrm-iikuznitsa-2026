@@ -1,0 +1,97 @@
+{
+  "type": "space",
+  "space": {
+    "name": "Agent Smith — публичное демо",
+    "description": "SYNTHETIC PUBLIC DEMO. Безопасный каркас навыков, review и handoff; не полная копия приватного пространства 89.",
+    "type": "admin"
+  },
+  "settings": {},
+  "projects": [
+    {
+      "type": "project",
+      "project": { "name": "Skills & Prompts", "description": "Публичные описания навыков без приватных системных prompt.", "icon": "🎯", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "skills", "description": "Описания навыков, не executable prompts", "icon": "🎯" },
+          "columns": [
+            { "name": "skill", "displayName": "Навык", "columnType": "text", "orderIndex": 0 },
+            { "name": "purpose", "displayName": "Назначение", "columnType": "text", "orderIndex": 1 },
+            { "name": "acceptance", "displayName": "Приёмка", "columnType": "text", "orderIndex": 2 },
+            { "name": "status", "displayName": "Статус", "columnType": "text", "orderIndex": 3 }
+          ],
+          "rows": [
+            { "skill": "Readback", "purpose": "Повторно прочитать результат операции", "acceptance": "ID и поля совпадают с ожиданием", "status": "DOCUMENTED" },
+            { "skill": "Evidence triage", "purpose": "Отделить подтверждённый факт от UNKNOWN", "acceptance": "Нет выдуманных метрик или ID", "status": "DOCUMENTED" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "Execution Log", "description": "Шаблон журнала; реальных запусков не содержит.", "icon": "📋", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "run_log_template", "description": "TEMPLATE, не run log", "icon": "📋" },
+          "columns": [
+            { "name": "template_field", "displayName": "Поле", "columnType": "text", "orderIndex": 0 },
+            { "name": "expected_value", "displayName": "Что фиксировать", "columnType": "text", "orderIndex": 1 },
+            { "name": "record_kind", "displayName": "Тип записи", "columnType": "text", "orderIndex": 2 }
+          ],
+          "rows": [
+            { "template_field": "run_id, source_id, tool, target_id, readback, status", "expected_value": "Заполняется только после реального прогона", "record_kind": "TEMPLATE_NOT_RUN" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "Dictionaries", "description": "Справочник состояний review.", "icon": "📚", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "review_states", "description": "Общий словарь", "icon": "📚" },
+          "columns": [
+            { "name": "state", "displayName": "Состояние", "columnType": "text", "orderIndex": 0 },
+            { "name": "meaning", "displayName": "Значение", "columnType": "text", "orderIndex": 1 },
+            { "name": "write_allowed", "displayName": "Запись разрешена", "columnType": "checkbox", "orderIndex": 2 }
+          ],
+          "rows": [
+            { "state": "DRAFT", "meaning": "Материал подготовлен, не подтверждён", "write_allowed": false },
+            { "state": "BLOCKED", "meaning": "Не хватает gate или доказательства", "write_allowed": false },
+            { "state": "VERIFIED", "meaning": "Конкретная проверка выполнена и прочитана обратно", "write_allowed": true }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "project",
+      "project": { "name": "Tickets & Docs", "description": "Публичный handoff без внутренних чатов.", "icon": "📋", "type": "business" },
+      "documents": [],
+      "tables": [
+        {
+          "type": "table",
+          "table": { "name": "handoffs", "description": "Пример безопасной передачи контекста", "icon": "📋" },
+          "columns": [
+            { "name": "handoff_id", "displayName": "ID", "columnType": "text", "orderIndex": 0 },
+            { "name": "scope", "displayName": "Объём", "columnType": "text", "orderIndex": 1 },
+            { "name": "done", "displayName": "Сделано", "columnType": "text", "orderIndex": 2 },
+            { "name": "remaining", "displayName": "Осталось", "columnType": "text", "orderIndex": 3 }
+          ],
+          "rows": [
+            { "handoff_id": "HO-DEMO-01", "scope": "Telegram clean-server demo", "done": "Исходник, connector, тесты и публичный dataset", "remaining": "Фактический getMe, message_id, HTTPS smoke и видео" }
+          ]
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "dataset_kind": "CURATED_PUBLIC_SYNTHETIC",
+    "source_space_id": 89,
+    "fidelity": "CURATED_NOT_A_FULL_MIGRATION"
+  }
+}
